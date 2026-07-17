@@ -4,5 +4,5 @@
  */
 export const EXTERNAL_LINKS = {
   trailer: 'https://www.youtube.com/watch?v=496Khyp_ExY',
-  discord: 'https://discord.gg/YvXQ5CaXp',
+  discord: 'https://discord.gg/NP8exEZY3r',
 } as const
