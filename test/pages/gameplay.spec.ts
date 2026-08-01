@@ -27,6 +27,18 @@ describe('page Gameplay', () => {
     expect(wrapper.text()).toContain('Constructions et artisanat')
   })
 
+  it('permet de consulter les bâtiments selon le biome', async () => {
+    const wrapper = mountGameplay()
+    await wrapper.findAll('.categories__tab')[1].trigger('click')
+
+    const selector = wrapper.findAll('.example-selector')[0]
+    expect(selector.find('img').attributes('alt')).toContain('Forêt')
+
+    await selector.find('.select__toggle').trigger('click')
+    await selector.findAll('.select__option')[1].trigger('click')
+    expect(selector.find('img').attributes('alt')).toContain('Plaines')
+  })
+
   it('bascule sur l’arbre de craft via le sous-onglet', async () => {
     const wrapper = mountGameplay()
     await wrapper.findAll('.gp__subtab')[1].trigger('click')

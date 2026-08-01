@@ -232,6 +232,69 @@ export const gameplayStructure: GameplayContent = [
           { kind: 'paragraph', textKey: 'gameplay.craft.construction.p0' },
           { kind: 'paragraph', textKey: 'gameplay.craft.construction.p1' },
           { kind: 'paragraph', textKey: 'gameplay.craft.construction.p2' },
+          { kind: 'paragraph', textKey: 'gameplay.craft.construction.biomeIntro' },
+          {
+            kind: 'selector',
+            labelKey: 'gameplay.craft.construction.biomeSelectorLabel',
+            options: [
+              {
+                labelKey: 'gameplay.terms.biome.forest',
+                blocks: [
+                  {
+                    kind: 'paragraph',
+                    textKey: 'gameplay.craft.construction.biomes.forest.description',
+                  },
+                  {
+                    kind: 'image',
+                    imageId: 'buildings-forest',
+                    altKey: 'gameplay.craft.construction.biomes.forest.alt',
+                  },
+                ],
+              },
+              {
+                labelKey: 'gameplay.terms.biome.plains',
+                blocks: [
+                  {
+                    kind: 'paragraph',
+                    textKey: 'gameplay.craft.construction.biomes.plains.description',
+                  },
+                  {
+                    kind: 'image',
+                    imageId: 'buildings-plains',
+                    altKey: 'gameplay.craft.construction.biomes.plains.alt',
+                  },
+                ],
+              },
+              {
+                labelKey: 'gameplay.terms.biome.mountains',
+                blocks: [
+                  {
+                    kind: 'paragraph',
+                    textKey: 'gameplay.craft.construction.biomes.mountains.description',
+                  },
+                  {
+                    kind: 'image',
+                    imageId: 'buildings-mountains',
+                    altKey: 'gameplay.craft.construction.biomes.mountains.alt',
+                  },
+                ],
+              },
+              {
+                labelKey: 'gameplay.terms.biome.coast',
+                blocks: [
+                  {
+                    kind: 'paragraph',
+                    textKey: 'gameplay.craft.construction.biomes.coast.description',
+                  },
+                  {
+                    kind: 'image',
+                    imageId: 'buildings-coast',
+                    altKey: 'gameplay.craft.construction.biomes.coast.alt',
+                  },
+                ],
+              },
+            ],
+          },
           { kind: 'paragraph', textKey: 'gameplay.craft.construction.p3' },
           { kind: 'paragraph', textKey: 'gameplay.craft.construction.p4' },
           {

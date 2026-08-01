@@ -27,6 +27,10 @@ export default tseslint.config(
   },
   {
     name: 'app/rules',
+    files: ['src/**/*.{ts,vue}'],
+    languageOptions: {
+      globals: { ...globals.browser },
+    },
     rules: {
       // Interdit console.* en prod : utiliser le composable useLog().
       'no-console': 'error',

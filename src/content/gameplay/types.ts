@@ -10,8 +10,8 @@
  * strictement identiques entre locales car elles servent de référence au jeu —
  * sont écrites une seule fois, en littéral, directement dans la structure.
  *
- * La présentation est volontairement neutre : la maquette de Thierry ne
- * touchera que la couche d'affichage, pas ces données.
+ * La structure reste indépendante de la direction visuelle afin que le contenu
+ * puisse évoluer sans modifier les données de référence.
  */
 
 /**
