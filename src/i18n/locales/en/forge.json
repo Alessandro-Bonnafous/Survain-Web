@@ -3,7 +3,12 @@
     "eyebrow": "Hall of Artisans",
     "title": "Forge Simulator",
     "intro": "Pick a biome, gather the right materials, then forge your blade: furnace, hammering and quench. Every move counts — sound and rhythm guide you.",
-    "stage": "T3 — Hall of Artisans"
+    "stage": "T3 — Hall of Artisans",
+    "mobile": {
+      "title": "Forge available on desktop",
+      "text": "The simulator requires a larger screen and precise controls. Open this experience from a computer.",
+      "cta": "Explore gameplay"
+    }
   },
   "biomeLabel": "Choose your biome",
   "biomePlaceholder": "—",

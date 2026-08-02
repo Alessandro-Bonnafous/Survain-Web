@@ -13,7 +13,10 @@
     "community": "Community",
     "communaute": "Community",
     "tools": "Tools",
-    "trailer": "Trailer"
+    "trailer": "Trailer",
+    "mobile": "Mobile navigation",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu"
   },
   "hero": {
     "tagline_pre": "Survival · Strategy ·",

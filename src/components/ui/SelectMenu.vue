@@ -242,4 +242,22 @@ onBeforeUnmount(() => {
 .select__option--selected:focus-visible {
   background: rgba(202, 164, 90, 0.16);
 }
+
+@media (max-width: 680px) {
+  .select,
+  .select__toggle {
+    width: 100%;
+  }
+  .select__toggle {
+    min-width: 0;
+    min-height: 44px;
+  }
+  .select__menu {
+    width: 100%;
+    max-width: 100%;
+  }
+  .select__option {
+    min-height: 44px;
+  }
+}
 </style>
