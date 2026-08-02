@@ -94,12 +94,12 @@ describe('contenu Gameplay', () => {
     ).toEqual(['buildings-forest', 'buildings-plains', 'buildings-mountains', 'buildings-coast'])
   })
 
-  it('décrit les ressources de construction de la Forêt comme cumulatives', () => {
-    const descriptionKey = 'gameplay.craft.construction.biomes.forest.description'
+  it('décrit les ressources de construction des quatre biomes comme cumulatives', () => {
+    for (const biome of ['forest', 'plains', 'mountains', 'coast']) {
+      const descriptionKey = `gameplay.craft.construction.biomes.${biome}.description`
 
-    expect(resolve(fr, descriptionKey)).toBe(
-      "En Forêt, aux bouleau, calcaire et résine du T1 s'ajoutent l'érable, le granite et la mousse ancienne au T2, puis du chêne, du marbre et à de la sève luminescente pour le T3.",
-    )
-    expect(resolve(en, descriptionKey)).toContain('are added to')
+      expect(resolve(fr, descriptionKey)).toContain("s'ajoutent")
+      expect(resolve(en, descriptionKey)).toContain('are added to')
+    }
   })
 })

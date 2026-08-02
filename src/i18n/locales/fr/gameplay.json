@@ -157,15 +157,15 @@
           "alt": "Progression des habitations et matériaux de construction du biome Forêt, de la Hutte T1 au Hall nordique T3"
         },
         "plains": {
-          "description": "Dans les Plaines, le charme, la craie et l'argile du T1 évoluent vers le tremble, le basalte et la cire sauvage au T2, puis vers l'orme, la pierre blanche et le pollen rare au T3.",
+          "description": "Dans les Plaines, au charme, à la craie et à l'argile du T1 s'ajoutent le tremble, le basalte et la cire sauvage au T2, puis l'orme, la pierre blanche et le pollen rare au T3.",
           "alt": "Progression des habitations et matériaux de construction du biome Plaines, de la Hutte T1 au Hall nordique T3"
         },
         "mountains": {
-          "description": "En Montagne, le noyer, l'ardoise et le cristal brut du T1 précèdent le mélèze, le granit noir et le soufre au T2, puis le pin, l'obsidienne et le cristal runique au T3.",
+          "description": "En Montagne, au noyer, à l'ardoise et au cristal brut du T1 s'ajoutent le mélèze, le granit noir et le soufre au T2, puis le pin, l'obsidienne et le cristal runique au T3.",
           "alt": "Progression des habitations et matériaux de construction du biome Montagne, de la Hutte T1 au Hall nordique T3"
         },
         "coast": {
-          "description": "Sur la Côte maritime, le palmier, la roche calcaire et le coquillage nacré du T1 évoluent vers le cyprès, la pierre corallienne et le corail rouge au T2, puis vers le bois flotté, le marbre marin et l'ambre marin au T3.",
+          "description": "Sur la Côte maritime, au palmier, à la roche calcaire et au coquillage nacré du T1 s'ajoutent le cyprès, la pierre corallienne et le corail rouge au T2, puis le bois flotté, le marbre marin et l'ambre marin au T3.",
           "alt": "Progression des habitations et matériaux de construction du biome Côte maritime, de la Hutte T1 au Hall nordique T3"
         }
       },
