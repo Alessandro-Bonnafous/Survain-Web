@@ -13,7 +13,7 @@ conventions.
 
 ## Stack
 
-- **Vite 6** + **Vue 3** (Composition API, `<script setup>`) + **TypeScript**
+- **Vite 8** + **Vue 3** (Composition API, `<script setup>`) + **TypeScript**
 - **vite-ssg** — génération statique (`npm run build` → `dist/` 100 % statique)
 - **vue-router 4** — routing
 - **vite-plugin-pages** — file-based routing (`src/pages/`)
@@ -23,7 +23,7 @@ conventions.
 - **unplugin-vue-markdown** + **gray-matter** — Markdown + frontmatter
 - **vite-imagetools** — optimisation images au build
 - **ESLint** (flat config) + **Prettier** + **simple-git-hooks** (pre-commit)
-- **Node 20 LTS** (cf. `.nvmrc`)
+- **Node 22 LTS** (cf. `.nvmrc` ; Node 24 également accepté par `engines`)
 
 Pas de Pinia ni Tailwind pour l'instant — KISS, on ajoutera au besoin.
 
@@ -318,10 +318,44 @@ npm run format   # Prettier
     simulateur → #21 (fait ici) ; volet design Thierry abandonné (la refonte DA gravée
     Sprint A/B l'a remplacé).
 
+- **2026-08-01 — Retrait définitif de l'intégration de la maquette Thierry**
+  - L'intégration de la maquette Thierry est retirée de la feuille de route à la
+    demande d'Alessandro. La direction artistique gravée théâtrale Norse livrée
+    lors des Sprints A/B reste la direction visuelle de référence du site.
+  - Les mentions antérieures sont conservées dans ce journal append-only pour
+    préserver l'historique des décisions.
+
+- **2026-08-01 — Planches des bâtiments par biome**
+  - Le chapitre Gameplay « Constructions et artisanat » accueille un sélecteur
+    Forêt / Plaines / Montagnes / Côte maritime présentant la progression des
+    habitations (Hutte T1 → Maison longue T2 → Hall nordique T3), les matériaux
+    associés et quatre nouvelles planches illustrées.
+  - Les visuels fournis en JPEG ont été convertis en WebP (1280 × 853, qualité
+    82) dans `src/assets/images/gameplay/`. Des descriptions et textes alternatifs
+    FR/EN complètent les légendes françaises intégrées aux images.
+  - Le responsive global du site, y compris l'agrandissement éventuel des
+    planches sur mobile, reste volontairement hors périmètre et sera traité dans
+    un ticket dédié.
+  - Validation : 84 tests verts, lint et build SSG OK ; rendu desktop contrôlé.
+
+- **2026-08-01 — Remise à niveau de la toolchain**
+  - Le socle passe de Node 20 (arrivé en fin de vie) à **Node 22 LTS** : `.nvmrc`,
+    `engines`, README et CI sont alignés. Node 24 reste accepté par le manifeste,
+    mais n'est pas imposé localement car ses binaires officiels exigent une
+    version de macOS plus récente que le poste Intel sous macOS 12.
+  - Mise à jour du build et des contrôles : **Vite 8.2**, Vitest 4.1,
+    vue-i18n 11.4, ESLint 10.8, vue-tsc 3.3, happy-dom 20.11 et plugins associés.
+    Vue Router reste en branche 4 et TypeScript en branche 5 afin de ne pas
+    mélanger migration applicative et maintenance de la toolchain.
+  - Les globals navigateur sont désormais explicites dans ESLint ; deux
+    inférences littérales trop étroites révélées par vue-tsc ont été corrigées
+    sans changement fonctionnel. Une commande `npm run typecheck` est ajoutée à
+    la CI.
+  - Validation sous Node 22.22.0 : audit npm à **0 vulnérabilité**, lint et
+    typecheck OK, 84 tests verts avec couverture, build SSG des 6 pages OK.
+
 ## Décisions en attente
 
-- **Intégration maquette Thierry** (UX/design) — en cours côté Thierry. Le
-  design visuel actuel est **volontairement minimal** en attendant la refonte.
 - **Mise en place de Decap CMS** pour Pascal (édition de contenu git-based) —
   sprint ultérieur.
 - **Workflow cross-repo Survain-POC → Survain-Web** sur tag (publication

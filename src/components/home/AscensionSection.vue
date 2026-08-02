@@ -33,12 +33,12 @@ const { t } = useI18n()
 
 // Quatre paliers de progression ; rune décorative et marqueur de guerre (PvP)
 // rattachés à la clé i18n.
-const steps = [
+const steps: ReadonlyArray<{ key: string; rune: string; war?: boolean }> = [
   { key: 'land', rune: 'ᚲ' },
   { key: 'province', rune: 'ᛒ' },
   { key: 'region', rune: 'ᛋ' },
   { key: 'kingdom', rune: 'ᛏ', war: true },
-] as const
+]
 </script>
 
 <style scoped>

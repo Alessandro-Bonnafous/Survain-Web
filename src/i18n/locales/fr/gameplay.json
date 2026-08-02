@@ -149,6 +149,26 @@
       "p0": "Une fois déterminée la localisation du village, il faudra poser la première pierre et il existe de nombreux types de bâtiments, tels que les maisons, la pêche, la chasse, l'entrepôt, l'agriculture, l'élevage, la mine, le bucheron, le forgeron, l'alchimiste, la cuisine, le hall divin… Les bâtiments peuvent être construits à partir de matériaux basiques de la Contré. Ce n'est qu'une fois que le bâtiment sera achevé à 100% que la structure sera utilisable. Les intempéries et l'usure du temps endommageront les bâtiments qui doivent être régulièrement réparés. Dans les bâtiments, il faut ensuite construire les ateliers pour fabriquer les outils ou le stuff de même niveau (gris).",
       "p1": "Les ressources spécifiques des contrées sauvages vont ouvrir un nouveau volet d'artisanat. Les bâtiments et les ateliers sont à reconstruire pour passer au niveau amélioré (vert).",
       "p2": "Ce sont ensuite les ateliers du château du Seigneur qui permettront de upgrade l'artisanat au niveau supérieur (bleu). Le niveau des bâtiments joue un rôle sur le moral des villageois et leurs performances au travail.",
+      "biomeIntro": "L'apparence des habitations et les matériaux nécessaires à leur construction évoluent selon le biome. Chaque contrée progresse de la Hutte T1 à la Maison longue T2, puis au Hall nordique T3.",
+      "biomeSelectorLabel": "Choisissez un biome :",
+      "biomes": {
+        "forest": {
+          "description": "En Forêt, le bouleau, le calcaire et la résine du T1 cèdent la place à l'érable, au granite et à la mousse ancienne au T2, puis au chêne, au marbre et à la sève luminescente au T3.",
+          "alt": "Progression des habitations et matériaux de construction du biome Forêt, de la Hutte T1 au Hall nordique T3"
+        },
+        "plains": {
+          "description": "Dans les Plaines, le charme, la craie et l'argile du T1 évoluent vers le tremble, le basalte et la cire sauvage au T2, puis vers l'orme, la pierre blanche et le pollen rare au T3.",
+          "alt": "Progression des habitations et matériaux de construction du biome Plaines, de la Hutte T1 au Hall nordique T3"
+        },
+        "mountains": {
+          "description": "En Montagne, le noyer, l'ardoise et le cristal brut du T1 précèdent le mélèze, le granit noir et le soufre au T2, puis le pin, l'obsidienne et le cristal runique au T3.",
+          "alt": "Progression des habitations et matériaux de construction du biome Montagne, de la Hutte T1 au Hall nordique T3"
+        },
+        "coast": {
+          "description": "Sur la Côte maritime, le palmier, la roche calcaire et le coquillage nacré du T1 évoluent vers le cyprès, la pierre corallienne et le corail rouge au T2, puis vers le bois flotté, le marbre marin et l'ambre marin au T3.",
+          "alt": "Progression des habitations et matériaux de construction du biome Côte maritime, de la Hutte T1 au Hall nordique T3"
+        }
+      },
       "p3": "Au départ, le Colon connait les recettes rudimentaires, avec un faible niveau d'apprentissage. Il pourra en apprendre d'autres, soit avec l'arrivée de nouveaux villageois qui maitrise un métier, soit avec les manuels d'apprentissage qu'il pourra acheter ou obtenir dans les bibliothèques.",
       "p4": "On note trois niveaux d'apprentissage pour les compétences d'artisanat :",
       "levels": {

@@ -77,4 +77,20 @@ describe('contenu Gameplay', () => {
     const ids = gameplayStructure.flatMap((c) => c.chapters.flatMap((ch) => walk(ch.blocks)))
     for (const id of ids) expect(gameplayImages).toHaveProperty(id)
   })
+
+  it('présente les bâtiments des quatre biomes dans le chapitre construction', () => {
+    const craft = gameplayStructure.find((category) => category.id === 'craft')
+    const construction = craft?.chapters.find((chapter) => chapter.id === 'construction')
+    const selector = construction?.blocks.find((block) => block.kind === 'selector')
+
+    expect(selector?.kind).toBe('selector')
+    if (selector?.kind !== 'selector') return
+
+    expect(selector.options).toHaveLength(4)
+    expect(
+      selector.options.flatMap((option) =>
+        option.blocks.flatMap((block) => (block.kind === 'image' ? [block.imageId] : [])),
+      ),
+    ).toEqual(['buildings-forest', 'buildings-plains', 'buildings-mountains', 'buildings-coast'])
+  })
 })

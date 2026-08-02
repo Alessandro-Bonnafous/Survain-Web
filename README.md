@@ -8,7 +8,7 @@ Repo du jeu (POC) : <https://github.com/Alessandro-Bonnafous/Survain-POC>
 
 ## Démarrer
 
-Prérequis : **Node 20 LTS** (cf. `.nvmrc`).
+Prérequis : **Node 22 LTS** (cf. `.nvmrc`).
 
 ```bash
 nvm use       # bascule sur la version Node du projet

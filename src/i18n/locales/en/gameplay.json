@@ -149,6 +149,26 @@
       "p0": "Once the village location is set, you must lay the first stone. There are many building types, such as houses, fishing, hunting, the warehouse, farming, livestock, the mine, the woodcutter, the blacksmith, the alchemist, the kitchen, the divine hall… Buildings can be built from the basic materials of the Land. Only once a building is 100% complete is the structure usable. Weather and the wear of time damage buildings, which must be repaired regularly. Inside the buildings, you then build the workshops to craft tools or gear of the same level (grey).",
       "p1": "The specific resources of the wild lands open a new chapter of crafting. Buildings and workshops must be rebuilt to reach the improved level (green).",
       "p2": "It is then the workshops of the Lord's castle that allow crafting to be upgraded to the higher level (blue). The level of buildings plays a role in villager morale and their work performance.",
+      "biomeIntro": "The appearance of homes and the materials required to build them change with each biome. Every Land progresses from the T1 Hut to the T2 Longhouse and finally the T3 Norse Hall.",
+      "biomeSelectorLabel": "Choose a biome:",
+      "biomes": {
+        "forest": {
+          "description": "In the Forest, T1 birch, limestone and resin give way to T2 maple, granite and ancient moss, then to T3 oak, marble and luminescent sap.",
+          "alt": "Forest biome home and construction-material progression, from the T1 Hut to the T3 Norse Hall"
+        },
+        "plains": {
+          "description": "In the Plains, T1 hornbeam, chalk and clay evolve into T2 aspen, basalt and wild wax, then into T3 elm, white stone and rare pollen.",
+          "alt": "Plains biome home and construction-material progression, from the T1 Hut to the T3 Norse Hall"
+        },
+        "mountains": {
+          "description": "In the Mountains, T1 walnut, slate and raw crystal precede T2 larch, black granite and sulphur, then T3 pine, obsidian and runic crystal.",
+          "alt": "Mountains biome home and construction-material progression, from the T1 Hut to the T3 Norse Hall"
+        },
+        "coast": {
+          "description": "On the Coast, T1 palm, limestone rock and pearlescent shell evolve into T2 cypress, coral stone and red coral, then into T3 driftwood, sea marble and sea amber.",
+          "alt": "Coast biome home and construction-material progression, from the T1 Hut to the T3 Norse Hall"
+        }
+      },
       "p3": "At the start, the Settler knows rudimentary recipes, with a low learning level. They can learn others, either with the arrival of new villagers who master a trade, or with learning manuals they can buy or obtain in libraries.",
       "p4": "There are three learning levels for crafting skills:",
       "levels": {
