@@ -71,4 +71,19 @@ const active = ref(0)
   border-color: transparent;
   color: #1a1206;
 }
+
+@media (max-width: 680px) {
+  .categories__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 1.8rem;
+  }
+  .categories__tab {
+    min-height: 44px;
+    padding: 0.55rem 0.45rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+}
 </style>

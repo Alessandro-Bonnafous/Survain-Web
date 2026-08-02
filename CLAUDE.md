@@ -354,6 +354,21 @@ npm run format   # Prettier
   - Validation sous Node 22.22.0 : audit npm à **0 vulnérabilité**, lint et
     typecheck OK, 84 tests verts avec couverture, build SSG des 6 pages OK.
 
+- **2026-08-01 — Démarrage du responsive mobile**
+  - Ajout d'une navigation mobile sous 1180 px : menu dépliant accessible,
+    fermeture par lien, fond ou touche Échap, verrouillage du défilement et
+    accès aux liens sociaux jusque-là masqués sur petit écran.
+  - Ajustement de la home et de Gameplay sous 680 px : hero recadré, CTA en
+    pleine largeur, onglets en grille, filtres de craft fluides et marges de
+    page compactées. Les tableaux conservent leur défilement horizontal.
+  - Tests dédiés au menu mobile ajoutés ; lint, typecheck, tests et build SSG
+    validés. Une recette visuelle sur appareils réels reste à effectuer.
+
+- **2026-08-01 — Forge désactivée sur mobile**
+  - Sous 680 px, les accès à la Forge sont masqués dans la navigation et le
+    footer. Un accès direct à `/simulateur` remplace le mini-jeu par un message
+    bilingue invitant à utiliser un ordinateur, avec retour vers Gameplay.
+
 ## Décisions en attente
 
 - **Mise en place de Decap CMS** pour Pascal (édition de contenu git-based) —

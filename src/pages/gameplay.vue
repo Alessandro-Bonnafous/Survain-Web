@@ -148,4 +148,30 @@ const tab = ref<Tab>('gameplay')
   outline: 2px solid var(--color-gold-light);
   outline-offset: 2px;
 }
+
+@media (max-width: 680px) {
+  .gp {
+    padding: 6.5rem 0 4rem;
+  }
+  .gp__inner {
+    padding: 0 1rem;
+  }
+  .gp__head {
+    margin-bottom: 2rem;
+  }
+  .gp__title {
+    font-size: clamp(2rem, 12vw, 2.8rem);
+  }
+  .gp__subtabs {
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+  .gp__subtab {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 0.65rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+}
 </style>

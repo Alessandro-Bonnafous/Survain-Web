@@ -304,4 +304,27 @@ const table = computed<TableData>(() => {
   font-size: 0.68rem;
   color: var(--color-gold);
 }
+
+@media (max-width: 680px) {
+  .craft {
+    width: 100%;
+    left: auto;
+    transform: none;
+  }
+  .craft__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .craft__tab {
+    min-height: 44px;
+    padding: 0.55rem 0.4rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+  .craft__controls,
+  .craft__control {
+    width: 100%;
+  }
+}
 </style>

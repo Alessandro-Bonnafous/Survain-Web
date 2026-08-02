@@ -149,6 +149,55 @@ const wipTooltipId = 'hero-cta-ghost-tooltip'
   }
 }
 
+@media (max-width: 680px) {
+  .hero {
+    align-items: flex-end;
+  }
+  .hero__bg {
+    background-size: cover;
+    background-position: 68% center;
+  }
+  .hero__scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 6, 8, 0.42),
+        rgba(5, 6, 8, 0.66) 42%,
+        rgba(5, 6, 8, 0.98) 86%
+      ),
+      linear-gradient(90deg, rgba(5, 6, 8, 0.5), transparent 75%);
+  }
+  .hero__inner {
+    padding: 7rem 1.2rem 3.5rem;
+  }
+  .wordmark {
+    width: min(88vw, 430px);
+  }
+  .hero__tagline {
+    margin-top: 1rem;
+    font-size: 0.74rem;
+    line-height: 1.6;
+    letter-spacing: 0.14em;
+  }
+  .hero__lede {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .hero__ctas {
+    margin-top: 1.5rem;
+  }
+  .hero__ctas > *,
+  .hero__cta-wip {
+    width: 100%;
+  }
+  .hero__tooltip {
+    max-width: calc(100vw - 2.4rem);
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .hero__embers {
   position: absolute;
   inset: 0;

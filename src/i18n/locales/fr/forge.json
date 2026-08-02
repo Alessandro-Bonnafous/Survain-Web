@@ -3,7 +3,12 @@
     "eyebrow": "Hall des Artisans",
     "title": "Simulateur de forge",
     "intro": "Choisis un biome, réunis les bons matériaux, puis forge ta lame : fourneau, martelage et trempe. Chaque geste compte — le son et le rythme te guident.",
-    "stage": "T3 — Hall des Artisans"
+    "stage": "T3 — Hall des Artisans",
+    "mobile": {
+      "title": "Forge disponible sur ordinateur",
+      "text": "Le simulateur demande un écran plus large et des contrôles précis. Retrouve cette expérience depuis un ordinateur.",
+      "cta": "Découvrir le gameplay"
+    }
   },
   "biomeLabel": "Choisir votre biome",
   "biomePlaceholder": "—",

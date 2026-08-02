@@ -23,7 +23,7 @@
           <li>
             <RouterLink to="/gameplay">{{ t('nav.gameplay') }}</RouterLink>
           </li>
-          <li>
+          <li class="foot__forge-link">
             <RouterLink to="/simulateur">{{ t('nav.simulateur') }}</RouterLink>
           </li>
           <li>
@@ -161,6 +161,9 @@ const { t } = useI18n()
   .foot__inner {
     flex-direction: column;
     text-align: center;
+  }
+  .foot__forge-link {
+    display: none;
   }
 }
 </style>

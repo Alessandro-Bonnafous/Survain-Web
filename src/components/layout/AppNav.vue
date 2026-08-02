@@ -1,6 +1,6 @@
 <template>
-  <header :class="['nav', scrolled && 'is-scrolled']">
-    <RouterLink to="/" class="brand" :aria-label="t('site.title')">
+  <header :class="['nav', (scrolled || menuOpen) && 'is-scrolled']">
+    <RouterLink to="/" class="brand" :aria-label="t('site.title')" @click="closeMenu">
       <img
         class="brand__logo"
         src="/images/survain-wordmark-transparent.png"
@@ -11,22 +11,22 @@
     <nav>
       <ul class="nav__links">
         <li>
-          <RouterLink to="/#univers">{{ t('nav.univers') }}</RouterLink>
+          <RouterLink to="/#univers" @click="closeMenu">{{ t('nav.univers') }}</RouterLink>
         </li>
         <li>
-          <RouterLink to="/#jeu">{{ t('nav.jeu') }}</RouterLink>
+          <RouterLink to="/#jeu" @click="closeMenu">{{ t('nav.jeu') }}</RouterLink>
         </li>
         <li>
-          <RouterLink to="/#ascension">{{ t('nav.ascension') }}</RouterLink>
+          <RouterLink to="/#ascension" @click="closeMenu">{{ t('nav.ascension') }}</RouterLink>
         </li>
         <li>
-          <RouterLink to="/gameplay">{{ t('nav.gameplay') }}</RouterLink>
+          <RouterLink to="/gameplay" @click="closeMenu">{{ t('nav.gameplay') }}</RouterLink>
+        </li>
+        <li class="nav__forge-link">
+          <RouterLink to="/simulateur" @click="closeMenu">{{ t('nav.simulateur') }}</RouterLink>
         </li>
         <li>
-          <RouterLink to="/simulateur">{{ t('nav.simulateur') }}</RouterLink>
-        </li>
-        <li>
-          <RouterLink to="/#communaute">{{ t('nav.communaute') }}</RouterLink>
+          <RouterLink to="/#communaute" @click="closeMenu">{{ t('nav.communaute') }}</RouterLink>
         </li>
       </ul>
     </nav>
@@ -51,6 +51,55 @@
       <div class="nav__sep" />
       <LangSwitcher />
     </div>
+
+    <button
+      class="nav__menu-toggle"
+      type="button"
+      :aria-label="t(menuOpen ? 'nav.close_menu' : 'nav.open_menu')"
+      aria-controls="mobile-navigation"
+      :aria-expanded="menuOpen"
+      @click="toggleMenu"
+    >
+      <span aria-hidden="true" />
+      <span aria-hidden="true" />
+      <span aria-hidden="true" />
+    </button>
+
+    <button
+      v-if="menuOpen"
+      class="nav__backdrop"
+      type="button"
+      tabindex="-1"
+      :aria-label="t('nav.close_menu')"
+      @click="closeMenu"
+    />
+
+    <nav v-if="menuOpen" id="mobile-navigation" class="nav__drawer" :aria-label="t('nav.mobile')">
+      <ul class="nav__drawer-links">
+        <li>
+          <RouterLink to="/#univers" @click="closeMenu">{{ t('nav.univers') }}</RouterLink>
+        </li>
+        <li>
+          <RouterLink to="/#jeu" @click="closeMenu">{{ t('nav.jeu') }}</RouterLink>
+        </li>
+        <li>
+          <RouterLink to="/#ascension" @click="closeMenu">{{ t('nav.ascension') }}</RouterLink>
+        </li>
+        <li>
+          <RouterLink to="/gameplay" @click="closeMenu">{{ t('nav.gameplay') }}</RouterLink>
+        </li>
+        <li class="nav__forge-link">
+          <RouterLink to="/simulateur" @click="closeMenu">{{ t('nav.simulateur') }}</RouterLink>
+        </li>
+        <li>
+          <RouterLink to="/#communaute" @click="closeMenu">{{ t('nav.communaute') }}</RouterLink>
+        </li>
+      </ul>
+      <div class="nav__drawer-social">
+        <a :href="EXTERNAL_LINKS.discord" target="_blank" rel="noopener">Discord</a>
+        <a :href="EXTERNAL_LINKS.trailer" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </nav>
   </header>
 </template>
 
@@ -62,17 +111,41 @@ import { EXTERNAL_LINKS } from '@/config/links'
 
 const { t } = useI18n()
 const scrolled = ref(false)
+const menuOpen = ref(false)
 
 function onScroll() {
   scrolled.value = window.scrollY > 40
 }
 
+function closeMenu() {
+  menuOpen.value = false
+  document.body.style.overflow = ''
+}
+
+function toggleMenu() {
+  menuOpen.value = !menuOpen.value
+  document.body.style.overflow = menuOpen.value ? 'hidden' : ''
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && menuOpen.value) closeMenu()
+}
+
+function onResize() {
+  if (window.innerWidth > 1180 && menuOpen.value) closeMenu()
+}
+
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onResize, { passive: true })
+  document.addEventListener('keydown', onKeydown)
   onScroll()
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onResize)
+  document.removeEventListener('keydown', onKeydown)
+  document.body.style.overflow = ''
 })
 </script>
 
@@ -167,9 +240,114 @@ onBeforeUnmount(() => {
   background: rgba(202, 164, 90, 0.25);
 }
 
+.nav__menu-toggle,
+.nav__drawer,
+.nav__backdrop {
+  display: none;
+}
+
 @media (max-width: 1180px) {
   .nav__links {
     display: none;
+  }
+
+  .nav__menu-toggle {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 5px;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    place-content: center;
+    color: var(--parchment);
+    background: rgba(202, 164, 90, 0.06);
+    border: 1px solid rgba(202, 164, 90, 0.3);
+    cursor: pointer;
+  }
+  .nav__menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: currentColor;
+    transition:
+      transform 0.25s var(--ease-theatrical),
+      opacity 0.2s;
+  }
+  .nav__menu-toggle[aria-expanded='true'] span:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .nav__menu-toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav__menu-toggle[aria-expanded='true'] span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+  .nav__menu-toggle:focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 3px;
+  }
+
+  .nav__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.58);
+    border: 0;
+  }
+
+  .nav__drawer {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(28rem, 100vw);
+    max-height: calc(100svh - 100%);
+    overflow-y: auto;
+    padding: 1.1rem 2rem 1.6rem;
+    background: rgba(7, 8, 10, 0.98);
+    border-top: 1px solid rgba(202, 164, 90, 0.18);
+    border-bottom: 1px solid rgba(202, 164, 90, 0.28);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  }
+  .nav__drawer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav__drawer-links a {
+    display: block;
+    padding: 0.9rem 0;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--parchment);
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(202, 164, 90, 0.14);
+  }
+  .nav__drawer-links a:hover,
+  .nav__drawer-links a:focus-visible {
+    color: var(--color-gold-light);
+  }
+  .nav__drawer-social {
+    display: flex;
+    gap: 1.4rem;
+    padding-top: 1.3rem;
+  }
+  .nav__drawer-social a {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--color-gold);
+    text-decoration: none;
+    text-transform: uppercase;
   }
 }
 @media (max-width: 680px) {
@@ -178,6 +356,23 @@ onBeforeUnmount(() => {
     gap: 1rem;
   }
   .nav__social {
+    display: none;
+  }
+  .brand__logo {
+    width: min(40vw, 150px);
+    height: auto;
+  }
+  .nav__right {
+    gap: 0.7rem;
+  }
+  .nav__sep {
+    display: none;
+  }
+  .nav__drawer {
+    width: 100vw;
+    padding-inline: 1.2rem;
+  }
+  .nav__forge-link {
     display: none;
   }
 }
