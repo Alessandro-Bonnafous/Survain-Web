@@ -153,7 +153,7 @@
       "biomeSelectorLabel": "Choose a biome:",
       "biomes": {
         "forest": {
-          "description": "In the Forest, T1 birch, limestone and resin give way to T2 maple, granite and ancient moss, then to T3 oak, marble and luminescent sap.",
+          "description": "In the Forest, T2 maple, granite and ancient moss are added to T1 birch, limestone and resin, followed by T3 oak, marble and luminescent sap.",
           "alt": "Forest biome home and construction-material progression, from the T1 Hut to the T3 Norse Hall"
         },
         "plains": {

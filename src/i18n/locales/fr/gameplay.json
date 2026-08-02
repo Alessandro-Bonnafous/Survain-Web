@@ -153,7 +153,7 @@
       "biomeSelectorLabel": "Choisissez un biome :",
       "biomes": {
         "forest": {
-          "description": "En Forêt, le bouleau, le calcaire et la résine du T1 cèdent la place à l'érable, au granite et à la mousse ancienne au T2, puis au chêne, au marbre et à la sève luminescente au T3.",
+          "description": "En Forêt, aux bouleau, calcaire et résine du T1 s'ajoutent l'érable, le granite et la mousse ancienne au T2, puis du chêne, du marbre et à de la sève luminescente pour le T3.",
           "alt": "Progression des habitations et matériaux de construction du biome Forêt, de la Hutte T1 au Hall nordique T3"
         },
         "plains": {
