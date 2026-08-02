@@ -157,15 +157,15 @@
           "alt": "Forest biome home and construction-material progression, from the T1 Hut to the T3 Norse Hall"
         },
         "plains": {
-          "description": "In the Plains, T1 hornbeam, chalk and clay evolve into T2 aspen, basalt and wild wax, then into T3 elm, white stone and rare pollen.",
+          "description": "In the Plains, T2 aspen, basalt and wild wax are added to T1 hornbeam, chalk and clay, followed by T3 elm, white stone and rare pollen.",
           "alt": "Plains biome home and construction-material progression, from the T1 Hut to the T3 Norse Hall"
         },
         "mountains": {
-          "description": "In the Mountains, T1 walnut, slate and raw crystal precede T2 larch, black granite and sulphur, then T3 pine, obsidian and runic crystal.",
+          "description": "In the Mountains, T2 larch, black granite and sulphur are added to T1 walnut, slate and raw crystal, followed by T3 pine, obsidian and runic crystal.",
           "alt": "Mountains biome home and construction-material progression, from the T1 Hut to the T3 Norse Hall"
         },
         "coast": {
-          "description": "On the Coast, T1 palm, limestone rock and pearlescent shell evolve into T2 cypress, coral stone and red coral, then into T3 driftwood, sea marble and sea amber.",
+          "description": "On the Coast, T2 cypress, coral stone and red coral are added to T1 palm, limestone rock and pearlescent shell, followed by T3 driftwood, sea marble and sea amber.",
           "alt": "Coast biome home and construction-material progression, from the T1 Hut to the T3 Norse Hall"
         }
       },
